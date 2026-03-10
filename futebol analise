@@ -1,6 +1,172 @@
 futebol-analise
 │
 ├── index.html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<title>FutStats - Análise de Futebol</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+<h1>⚽ FutStats</h1>
+
+<nav>
+<a href="#">Jogos</a>
+<a href="#">Análises</a>
+<a href="#">Previsões</a>
+</nav>
+
+</header>
+
+
+<section class="container">
+
+<h2>Jogos de Hoje</h2>
+
+<div id="jogos"></div>
+
+</section>
+
+
+<footer>
+
+<p>Site de análise estatística de futebol</p>
+
+</footer>
+
+<script src="dados.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
 ├── style.css
+body{
+
+font-family: Arial;
+margin:0;
+background:#0f172a;
+color:white;
+
+}
+
+header{
+
+background:#020617;
+padding:20px;
+text-align:center;
+
+}
+
+nav a{
+
+margin:10px;
+color:white;
+text-decoration:none;
+
+}
+
+.container{
+
+padding:30px;
+
+}
+
+.card{
+
+background:#1e293b;
+padding:20px;
+margin:20px 0;
+border-radius:10px;
+
+}
+
+.prob{
+
+font-size:18px;
+margin-top:10px;
+
+}
+
+.aposta{
+
+color:#22c55e;
+font-weight:bold;
+
+}
 ├── script.js
+const container = document.getElementById("jogos")
+
+jogos.forEach(jogo => {
+
+let probCasa = (jogo.posseCasa + jogo.chutesCasa*2)
+let probFora = (jogo.posseFora + jogo.chutesFora*2)
+
+let total = probCasa + probFora
+
+probCasa = Math.round(probCasa/total*100)
+probFora = Math.round(probFora/total*100)
+
+let aposta = probCasa > probFora ? jogo.timeCasa : jogo.timeFora
+
+container.innerHTML += `
+
+<div class="card">
+
+<h3>${jogo.timeCasa} vs ${jogo.timeFora}</h3>
+
+<p>Posse: ${jogo.posseCasa}% - ${jogo.posseFora}%</p>
+
+<p>Chutes: ${jogo.chutesCasa} - ${jogo.chutesFora}</p>
+
+<div class="prob">
+Probabilidade:
+${jogo.timeCasa} ${probCasa}% |
+${jogo.timeFora} ${probFora}%
+</div>
+
+<div class="aposta">
+Sugestão de aposta: ${aposta}
+</div>
+
+</div>
+
+`
+
+})
 └── dados.js
+const jogos = [
+
+{
+
+timeCasa:"Flamengo",
+timeFora:"Palmeiras",
+
+posseCasa:58,
+posseFora:42,
+
+chutesCasa:14,
+chutesFora:9
+
+},
+
+{
+
+timeCasa:"Real Madrid",
+timeFora:"Barcelona",
+
+posseCasa:52,
+posseFora:48,
+
+chutesCasa:11,
+chutesFora:10
+
+}
+
+]
